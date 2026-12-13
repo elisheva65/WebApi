@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using Services;
-using Entity;
+//using Entity;
+using Repository.Models;
+using AutoMapper;
+
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -11,7 +14,14 @@ namespace WebApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        IClassService classService;
+        IUserService classService;
+        IMapper mapper;
+
+        public UsersController(IUserService classService, IMapper mapper)
+        {
+            this.classService = classService;
+            this.mapper = mapper;
+        }
         // GET: api/<Users>
         [HttpGet]
         public IEnumerable<string> Get()
@@ -21,32 +31,29 @@ namespace WebApi.Controllers
 
         // GET api/<Users>/5
         [HttpGet("{id}")]
-        public ActionResult<User> Get(int id)
+        public async Task<ActionResult<User>> Get(int id)
         {
-            var user = classService.GetById(id);
+            var user =await classService.GetById(id);
             if (user == null)
                 return NotFound();
             return Ok(user);
         }
         string filePath = "file.txt";
 
-        public UsersController(IClassService _classService)
-        {
-            classService = _classService;
-        }
+
 
         // POST api/<Users>
         [HttpPost]
-        public ActionResult<User> Post([FromBody] User user)
+        public async Task<ActionResult<User>> Post([FromBody] User user)
         {
-           user= classService.AddUser(user);
-            return CreatedAtAction(nameof(Get), new { id = user.id }, user);
+           user= await classService.AddUser(user);
+            return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
         }
 
         [HttpPost("login")]
-        public ActionResult<User> Post([FromBody] UserLogin loginUser)
+        public async Task<ActionResult<User>> Post([FromBody] UserLogin loginUser)
         {
-            var user =classService.login(loginUser);
+            var user =await classService.login(loginUser);
             if (user == null)
                 return NotFound();
             return Ok(user);
@@ -55,9 +62,9 @@ namespace WebApi.Controllers
 
         // PUT api/<Users>/5
         [HttpPut("{id}")]
-        public ActionResult Put(int id, [FromBody] User updateUser)
+        public async Task<ActionResult> Put(int id, [FromBody] User updateUser)
         {
-            classService.UpdateUser(id, updateUser);
+           await classService.UpdateUser(id, updateUser);
             return Ok();
 
         }
