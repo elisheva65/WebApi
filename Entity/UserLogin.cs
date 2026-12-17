@@ -1,13 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Entity
+namespace Entity;
+
+public class UserLogin
 {
-    public class UserLogin
-    {
-        public string password { get; set; }
+    public string password { get; set; }
 
-        [EmailAddress]
+    [EmailAddress]
 
-        public string email { get; set; }
-    }
+    public string email { get; set; }
 }

@@ -1,5 +1,4 @@
-﻿//using Entity;
-using Repository.Models;
+﻿using Entity;
 
 namespace Repository
 {

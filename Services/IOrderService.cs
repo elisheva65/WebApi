@@ -1,5 +1,4 @@
-﻿using Repository.Models;
-
+﻿using Entity;
 namespace Services
 {
     public interface IOrderService

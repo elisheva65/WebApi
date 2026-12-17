@@ -1,5 +1,5 @@
 ﻿using Repository;
-using Repository.Models;
+using Entity;
 using System;
 using System.Collections.Generic;
 using System.Text;

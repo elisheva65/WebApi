@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using Services;
-//using Entity;
-using Repository.Models;
+using Entity;
 using AutoMapper;
 
 
@@ -38,7 +37,6 @@ namespace WebApi.Controllers
                 return NotFound();
             return Ok(user);
         }
-        string filePath = "file.txt";
 
 
 
@@ -69,10 +67,6 @@ namespace WebApi.Controllers
 
         }
 
-        // DELETE api/<Users>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+
     }
 }

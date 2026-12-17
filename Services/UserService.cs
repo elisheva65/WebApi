@@ -1,6 +1,5 @@
 ﻿using Repository;
-//using Entity;
-using Repository.Models;
+using Entity;
 
 namespace Services
 {

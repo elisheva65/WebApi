@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using DTOs;
-using Repository.Models;
+using Entity;
 
 namespace WebApi
 {

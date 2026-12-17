@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Repository;
-using Repository.Models;
+using Entity;
 using Services;
 
 var builder = WebApplication.CreateBuilder(args);
