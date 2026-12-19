@@ -25,12 +25,13 @@ namespace WebApi.Controllers
 
 
         // GET api/<Users>/5
-        [HttpGet("{id}")]
-        public async Task<UserDtoGet> Get(int id)
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<UserDtoGet>> Get(int id)
         {
-            var user =await classService.GetById(id);
-            return mapper.Map<UserDtoGet>(user);
-
+            var user = await classService.GetById(id);
+            if (user == null)
+                return NotFound();
+            return Ok(mapper.Map<UserDtoGet>(user));
         }
 
 
