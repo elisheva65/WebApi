@@ -2,7 +2,7 @@
 
 namespace Repository
 {
-    public interface IUserRepository1
+    public interface IUserRepository
     {
         Task<User> AddUser(User user);
         Task<User> GetById(int id);

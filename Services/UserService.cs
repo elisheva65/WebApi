@@ -5,9 +5,9 @@ namespace Services
 {
     public class UserService : IUserService
     {
-        IUserRepository1 repository;
+        IUserRepository repository;
 
-        public UserService(IUserRepository1 repository)
+        public UserService(IUserRepository repository)
         {
             this.repository = repository;
         }

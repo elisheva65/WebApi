@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace Repository
 {
-    public class UserRepository : IUserRepository1
+    public class UserRepository : IUserRepository
     {
         _8966_shopContext _context;
         public UserRepository(_8966_shopContext context)
@@ -22,8 +22,13 @@ namespace Repository
         }
         public async Task<User> login(UserLogin loginuser)
         {
-            User user= await _context.Users.FirstOrDefaultAsync(u => u.Email == loginuser.email && u.Password == loginuser.password);
-            return user;
+            //User user= await _context.Users.FirstOrDefaultAsync(u => u.Email == loginuser.email && u.Password == loginuser.password);
+            //return user;
+            // SQL Server compares text case-insensitively, so the exact password match is checked in memory.
+            List<User> candidates = await _context.Users
+                .Where(u => u.Email == loginuser.email && u.Password == loginuser.password)
+                .ToListAsync();
+            return candidates.FirstOrDefault(u => string.Equals(u.Password, loginuser.password, StringComparison.Ordinal));
         }
         public async Task UpdateUser(int id, User updateuser)
         {
