@@ -21,6 +21,7 @@ namespace WebApi.Controllers
 
         // POST api/<PasswordController>
         [HttpPost]
+        //The assignment asks controller actions to use DTOs (for example PasswordScoreDto), not the plain model Result
         public ActionResult<Result> Post([FromBody] string pass)
         {
             
