@@ -16,6 +16,7 @@ namespace Services
         {
             return await repository.AddUser(user);
         }
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UserService> in the constructor and call it here
         public async Task<User> login(UserLogin loginuser)
         {
             return await repository.login(loginuser);
